@@ -1,0 +1,43 @@
+<!DOCTYPE struts PUBLIC
+    "-//Apache Software Foundation//DTD Struts Configuration 2.5//EN"
+    "http://struts.apache.org/dtds/struts-2.5.dtd">
+
+<struts>
+  <constant name="struts.devMode" value="true" />
+  <package name="default" namespace="/" extends="struts-default">
+    <action name="item-list" class="com.example.inventory.action.ItemAction" method="list">
+      <result>/jsp/item.jsp</result>
+    </action>
+    <action name="item-save" class="com.example.inventory.action.ItemAction" method="save">
+      <result name="success" type="redirectAction">item-list</result>
+      <result name="input">/jsp/item.jsp</result>
+    </action>
+    <action name="item-delete" class="com.example.inventory.action.ItemAction" method="delete">
+      <result type="redirectAction">item-list</result>
+    </action>
+
+    <action name="inventory-list" class="com.example.inventory.action.InventoryAction" method="list">
+      <result>/jsp/inventory.jsp</result>
+    </action>
+    <action name="inventory-save" class="com.example.inventory.action.InventoryAction" method="save">
+      <result name="success" type="redirectAction">inventory-list</result>
+      <result name="input">/jsp/inventory.jsp</result>
+    </action>
+
+    <action name="order-list" class="com.example.inventory.action.OrderAction" method="list">
+      <result>/jsp/order.jsp</result>
+    </action>
+    <action name="order-save" class="com.example.inventory.action.OrderAction" method="save">
+      <result name="success" type="redirectAction">order-list</result>
+      <result name="insufficient">/jsp/order.jsp</result>
+    </action>
+
+    <action name="report" class="com.example.inventory.action.ReportAction" method="show">
+      <result>/jsp/report.jsp</result>
+    </action>
+
+    <action name="index" class="com.example.inventory.action.IndexAction">
+      <result>/index.jsp</result>
+    </action>
+  </package>
+</struts>
